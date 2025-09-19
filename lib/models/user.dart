@@ -1,3 +1,5 @@
+import 'specialty.dart';
+
 class User {
   final String id;
   final String name;
@@ -12,6 +14,7 @@ class User {
   final bool isVerified;
   final DateTime joinedAt;
   final bool isActive;
+  final List<Specialty> specialties;
 
   User({
     required this.id,
@@ -27,6 +30,7 @@ class User {
     this.isVerified = false,
     required this.joinedAt,
     this.isActive = true,
+    this.specialties = const [],
   });
 
   factory User.fromJson(Map<String, dynamic> json) {
@@ -46,6 +50,9 @@ class User {
       isVerified: json['is_verified'] ?? false,
       joinedAt: DateTime.parse(json['joined_at']),
       isActive: json['is_active'] ?? true,
+      specialties: (json['specialties'] as List<dynamic>?)
+          ?.map((s) => Specialty.fromJson(s))
+          .toList() ?? [],
     );
   }
 
@@ -64,6 +71,7 @@ class User {
       'is_verified': isVerified,
       'joined_at': joinedAt.toIso8601String(),
       'is_active': isActive,
+      'specialties': specialties.map((s) => s.toJson()).toList(),
     };
   }
 }

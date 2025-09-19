@@ -7,6 +7,8 @@ import '../jobs/jobs_screen.dart';
 import '../jobs/my_jobs_screen.dart';
 import '../profile/profile_screen.dart';
 import '../jobs/create_job_screen.dart';
+import '../workers/workers_directory_screen.dart';
+import '../messaging/conversations_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -56,6 +58,8 @@ class _HomeScreenState extends State<HomeScreen> {
 
     final List<Widget> pages = [
       const JobsScreen(),
+      const WorkersDirectoryScreen(),
+      const ConversationsScreen(),
       if (user.userType == UserType.employer || user.userType == UserType.both)
         const MyJobsScreen(),
       const ProfileScreen(),
@@ -65,6 +69,14 @@ class _HomeScreenState extends State<HomeScreen> {
       const BottomNavigationBarItem(
         icon: Icon(Icons.work),
         label: 'Trabajos',
+      ),
+      const BottomNavigationBarItem(
+        icon: Icon(Icons.people),
+        label: 'Trabajadores',
+      ),
+      const BottomNavigationBarItem(
+        icon: Icon(Icons.message),
+        label: 'Mensajes',
       ),
       if (user.userType == UserType.employer || user.userType == UserType.both)
         const BottomNavigationBarItem(
@@ -117,7 +129,8 @@ class _HomeScreenState extends State<HomeScreen> {
     if (user.userType == UserType.employer) return true;
 
     if (user.userType == UserType.both) {
-      return _currentIndex == 1;
+      // Show FAB on "Mis Trabajos" tab (index 3 now with the new Workers and Messages tabs)
+      return _currentIndex == 3;
     }
 
     return false;

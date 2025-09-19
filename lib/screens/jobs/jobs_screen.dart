@@ -4,6 +4,7 @@ import '../../providers/job_provider.dart';
 import '../../models/job.dart';
 import '../../widgets/job_card.dart';
 import '../../widgets/job_filter_sheet.dart';
+import 'jobs_by_category_screen.dart';
 
 class JobsScreen extends StatefulWidget {
   const JobsScreen({super.key});
@@ -24,6 +25,17 @@ class _JobsScreenState extends State<JobsScreen> {
         backgroundColor: const Color(0xFF1976D2),
         foregroundColor: Colors.white,
         actions: [
+          IconButton(
+            icon: const Icon(Icons.category),
+            onPressed: () {
+              Navigator.of(context).push(
+                MaterialPageRoute(
+                  builder: (context) => const JobsByCategoryScreen(),
+                ),
+              );
+            },
+            tooltip: 'Ver por categoría',
+          ),
           IconButton(
             icon: const Icon(Icons.filter_list),
             onPressed: _showFilterSheet,
